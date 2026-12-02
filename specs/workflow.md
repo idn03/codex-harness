@@ -6,6 +6,8 @@ A behavior change begins with a human-owned specification under `specs/`. Identi
 
 Codex may draft revisions within the user's request. A draft that changes a product decision beyond that request needs the owner's decision before implementation. Record amendments and their affected criteria in the task record. A fix that restores specified behavior uses the existing criteria.
 
+Before any code edit, apply the [requirement clarification policy](clarification-policy.md). The agent must be at least 95% confident it understands the request as a whole and every consequential requirement. This is an operational threshold: if scope, constraints or consequential behavior are missing or admit materially different readings, confidence is below threshold. Ask a targeted question and wait for the human's answer before dependent code edits. Consequential product decisions stay with the human. Independent inspection or preparation can continue while the answer is pending; record the open decision in the task record.
+
 ## Planning and execution
 
 Before editing the implementation, record an ordered plan with stable stage IDs, dependencies, allowed paths, criteria and required checks for each stage. Use the smallest plan that covers the request. Select checks from the host project's tooling or define a reproducible inspection for a documentation-only criterion.

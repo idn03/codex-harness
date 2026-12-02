@@ -6,7 +6,7 @@ A behavior change begins with a human-owned specification under `specs/`. Identi
 
 Codex may draft revisions within the user's request. A draft that changes a product decision beyond that request needs the owner's decision before implementation. Record amendments and their affected criteria in the task record. A fix that restores specified behavior uses the existing criteria.
 
-Before any code edit, apply the [requirement clarification policy](clarification-policy.md). The agent must be at least 95% confident it understands the request as a whole and every consequential requirement. This is an operational threshold: if scope, constraints or consequential behavior are missing or admit materially different readings, confidence is below threshold. Ask a targeted question and wait for the human's answer before dependent code edits. Consequential product decisions stay with the human. Independent inspection or preparation can continue while the answer is pending; record the open decision in the task record.
+Before any code edit, apply the [requirement clarification policy](clarification-policy.md) and record its basis in the [task record](../memory/README.md). At least 95% understanding requires supported outcome, scope, constraints, acceptance criteria and assumptions, with no open consequential decision affecting the code to be changed. A self-reported confidence score alone is insufficient. Ask a targeted question and wait for the human's answer before dependent edits. Reuse existing answers with their sources. Clear requests proceed without blanket reconfirmation; independent work may continue with its own supported scope.
 
 ## Planning and execution
 
@@ -31,8 +31,15 @@ Apply the selection through an authorized model-selectable worker when available
 
 ## Gates and recovery
 
-For every required check, record the command or inspection method, revision or working diff, result and evidence location or concise observed output. A command gate requires its actual exit status. A manual gate requires an observation someone else can reproduce. A missing, skipped or unavailable required check leaves the stage incomplete.
+For every required check, record the criterion, affected files or revision, command or inspection method, actual result and concise evidence. Use the [check template](../templates/check.md) or equivalent fields in the task record. Use the host project's existing tools; the harness adds no executable tooling. A command gate requires its actual exit status. A manual gate requires an observation someone else can reproduce. Expected behavior is not passing evidence. A missing, skipped or unavailable required check leaves the stage incomplete.
 
 Allow at most three cycles per stage, counting the initial implementation. Record each failed cycle, the cause and the assigned repair. Stop earlier for a missing prerequisite that another attempt cannot resolve. On exhaustion or a blocker, write a recovery checkpoint and halt the run.
 
 Only a completion checkpoint satisfies a dependency. On resume, read the original plan and latest checkpoint, compare the recorded state with the working tree, and refresh evidence affected by drift. Preserve stage order, completed history and consumed cycles. An exhausted stage needs an explicit human decision on revised scope, prerequisites or a new repair budget before further repair. Record that decision before continuing.
+
+## Default Markdown policy acceptance
+
+- **MD-1:** The harness consists of Markdown instructions, role briefs and optional record templates. Adoption requires copying and merging these files, without harness scripts, packages or a distribution manifest.
+- **MD-2:** Before dependent code edits, Codex records its understanding and asks about unresolved consequential requirements. Clear requests need no blanket confirmation.
+- **MD-3:** Human decisions retain their source and are reused while applicable. Silence cannot resolve an open consequential choice.
+- **MD-4:** Checks use the host project's tooling or reproducible inspection. Records identify the affected files or revision, actual observations and unverified behavior.

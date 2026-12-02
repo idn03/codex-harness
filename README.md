@@ -4,9 +4,17 @@ Use this harness to develop from prompts while keeping requirements, verificatio
 
 ## Adopt it in a project
 
-1. Bring [AGENTS.md](AGENTS.md), [RULES.md](RULES.md), the role briefs in `agents/`, [the workflow specification](specs/workflow.md) and [the memory guide](memory/README.md) into the target repository. Merge any existing instructions at those paths. Keep that project's README and task history.
-2. Record project-specific build and test commands, branch policy and delivery constraints in the target project's instructions. Put the feature's observable requirements under `specs/`.
-3. Start `codex` in the project root. Describe the outcome and point to the relevant spec or ask Codex to draft one. Role selection and checkpoints are instructions Codex follows during the session.
+1. Copy [AGENTS.md](AGENTS.md), [RULES.md](RULES.md), `agents/`, [the workflow](specs/workflow.md), [the clarification policy](specs/clarification-policy.md), [the memory guide](memory/README.md) and the Markdown files in `templates/` into the target repository. Merge existing instructions and preserve the project's README. Start project task history empty; do not copy this repository's task records.
+2. Record the project's stack, build/test commands, branch policy and delivery constraints in its instructions. Put feature requirements under `specs/`.
+3. Start a session in the project root and describe the outcome or relevant specification. Codex follows the Markdown policies and role briefs; setup requires no harness scripts or packages.
+
+## Understanding and evidence
+
+Before code edits, Codex records a concise understanding of the outcome, scope, constraints, acceptance criteria and assumptions. Use the [task template](templates/task.md) or equivalent fields in the existing task record. Ask a focused question when a consequential requirement is unclear and wait before dependent edits. Reuse the human's recorded answers; proceed directly when the request is clear.
+
+The 95% threshold in the [clarification policy](specs/clarification-policy.md) is an operational instruction, not a measured accuracy guarantee. Keep important decisions with the human using the [decision template](templates/decision.md), embedded or linked as useful.
+
+Record checks using the [check template](templates/check.md) or a concise task entry: affected criteria, files or revision, actual command/inspection, observed result and any unverified behavior. Use the consuming project's existing tooling. Keep records proportional to the work.
 
 ## Prompt-driven development
 

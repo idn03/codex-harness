@@ -1,7 +1,7 @@
 # Task: Two development approaches
 
 - Goal and authorization: User request of 2026-12-21 to plan Agent Team setup improvements and a single-agent, multiple-skills approach covering software delivery from frontend to DevOps.
-- Scope of this turn: Planning only. Proposed paths and criteria below are a draft contract, not implemented behavior.
+- Current scope: Authorized implementation of the plan; see implementation checkpoints below. Earlier planning sections preserve the proposed design and decision history.
 - Existing contracts: `specs/workflow.md` MD-1–MD-4; `specs/clarification-policy.md` CLAR-1–CLAR-7.
 - Workspace: `/Volumes/Valhalla/Workihola/codex-harness`, branch `main`.
 - Starting revision: `0005de7bab14d11decba4d7dfead723b64ba79fb`; initial working tree clean.
@@ -14,7 +14,7 @@
 - Basis: User explicitly requests both approaches and setup documentation. Existing README already permits one session to execute nine roles; role briefs alone do not implement a team or a skill library.
 - Assumption: Both approaches share delivery policies and project context. Core skills ship as Markdown; stack-specific instructions are customized during setup. External skills/plugins remain optional.
 - Readiness: READY for planning. Exact host stack and deployment target belong to each consuming project's setup, not decisions to invent in this generic plan.
-- Implementation status: Not started. Proposed contract below needs to be incorporated into the human-owned specification when implementation is requested.
+- Implementation status: Authorized in the latest user request; permanent contract is now `specs/development-approaches.md`. Stage outcomes are recorded below.
 
 ## Proposed architecture
 
@@ -159,3 +159,112 @@ Plan refinement: organize the skill catalog into process skills (requirements, p
 Integration approach: add source mappings and adaptation notes to `skills/README.md` during S4, with pinned revisions and license checks before reusing text. Keep concise shared procedures and load detailed references on demand. Preserve DA-10's three-cycle stop and DA-11's minimal sufficient skill set in both modes. Superpowers is a workflow reference; Agent Skills is a capability/procedure reference. Neither replaces the repository's governing contract.
 
 Evidence: Source pages inspected through web access on 2026-12-21; the Superpowers directory listing failed, so individual raw skill files were read instead. No runtime evaluation, installation, full license review or token-efficiency measurement performed. Implementation stages remain unstarted; next step remains S1 when implementation is requested.
+
+## Implementation authorization — 2026-12-21
+
+- Source: User requests implementing the agreed plan, including both default approaches, max-three-cycle loop and GitHub-informed skill selection.
+- Resume: HEAD is now `1120f3a0617d6d7a013748baa54b5cde41fb978e`, branch `main`, working tree clean. Planning records are committed; no implementation stages have run.
+- Readiness: READY for S1–S5 documentation implementation. Outcomes, constraints and DA-1–DA-12 derive from the preceding sourced decisions; no open consequential question. Host-specific stack decisions stay in future consuming-project setup.
+- Scope amendment: S5 also owns `templates/task.md` and `memory/README.md` to record mode, selected skills and the shared cycle counter. S4 owns `skills/references.md` for provenance. S5 owns `docs/setup/validation.md` for reproducible documentation scenarios. No runtime tooling is shipped.
+- Checks: Required delivery gates are static link/dependency closure, skill metadata validation, reproducible setup/routing/loop scenario inspection, diff review and whitespace inspection. Live agent evaluations are optional observations, explicitly NOT_RUN unless executed; they are not represented as compliance evidence. This defines the planned documentation checks without claiming runtime enforcement from Markdown.
+- Model: fixed active-session fallback for implementation/review/validation; exact model settings unconfirmed. No subagents are launched. Review is sequential self-review, not independent review.
+
+### S1 / cycle 1 / 2026-12-21 — Completion
+
+- Change: Added `specs/development-approaches.md`, DA-1–DA-12, from authorized decisions. Readiness and scoped checks recorded above.
+- Review/validation: Compared all twelve criteria with the plan and existing MD/CLAR policies. Observed explicit initial-inclusive budget, human decision ownership, Markdown-only adoption, both modes and static/live evidence distinction. No conflicting product decision found.
+- Evidence: Reproducible inspection: read specification's Required behavior, Acceptance criteria and Verification boundary beside the plan's contracts and `specs/workflow.md` Gates and recovery. All requested concerns appear; no code or pseudocode in the specification.
+- Model: same fixed-session fallback. Handoff: S2 eligible; two repair cycles remain for S1.
+
+### S2 / cycle 1 / 2026-12-21 — Completion
+
+- Change: Common setup guide and project-context/skill-matrix templates (DA-1, DA-4, DA-5, DA-8).
+- Review/evidence: Walked an empty target with unknown stack: procedure asks for consequential choices, records unknowns and does independent setup only. Walked existing target with instructions/history: merge rules preserve both, reuse decisions and avoid duplicating context. Repeated/in-place setup explicitly retains history and cycle counts. Templates distinguish skill presence from operational readiness.
+- Validation: Required S2 documentation inspection passed. Cross-stage guide/library links are intentionally completed by S3–S5 and checked as a whole in S5.
+- Model: same fallback. Handoff: S3 eligible; two S2 repair cycles remain.
+
+### S3 / cycle 1 / 2026-12-21 — Completion
+
+- Change: Team guide and coordinator/implementer/reviewer/tester/validator briefs (DA-3, DA-4, DA-8, DA-9, DA-10).
+- Review/evidence: Traced first-cycle pass to completion, repair to next shared cycle, third-cycle failure to recovery, missing prerequisite to early stop, and resume to preserved counter. Guide assigns one owner for shared writes and checks integrated revisions; workers cannot open private budgets. All nine roles have activation and candidate skill mappings. Missing delegation is explicitly blocked without silent fallback.
+- Validation: S3 scenario inspection passed; referenced skill paths are S4 deliverables, checked globally in S5. No actual team execution claimed.
+- Model: same fallback. Handoff: S4 eligible; two S3 repair cycles remain.
+
+### S4 / cycle 1 / 2026-12-21 — Completion
+
+- Change: Single-agent guide, 20 substantive skills, selection catalog and commit-pinned provenance (DA-2, DA-4, DA-6, DA-8, DA-9, DA-11, DA-12). Added project-scaffolding to cover a new application's foundation explicitly; this implements the agreed full lifecycle scope.
+- Checks: Ran the installed skill-creator `scripts/quick_validate.py` against all 20 skill directories, each exit 0. No validator or executable tooling added to the harness.
+- Review/evidence: Inspected catalog/body boundaries for UI-only, persisted-form, known-cause repair, unknown-cause failure, CI-only and release requests. Observed narrow selection, process-before-domain order, conditional companions and no recursive loading. Single-agent guide forbids delegation even through skills; missing tools block only dependent work.
+- Provenance: GitHub API/raw inspection identified pinned commits and skill-local Apache-2.0 licenses for OpenAI/Anthropic, root MIT licenses for Superpowers/Agent Skills. Initial root-license lookup returned 404 for OpenAI; resolved by inspecting its skill-local license. Original procedures written; no upstream text pack or scripts imported.
+- Validation: S4 static/metadata gates passed. Model: same fallback. Handoff: S5 eligible; two S4 repair cycles remain. Live routing not run.
+
+### S5 / cycle 1 / 2026-12-21 — Final review and scenario evidence
+
+- Affected source: All working-tree changes listed by `git status --short`, including new `docs/setup/`, `skills/`, `specs/development-approaches.md` and context/matrix templates. Base revision remains `1120f3a0617d6d7a013748baa54b5cde41fb978e`.
+- Review method: Sequential self-review of tracked diff and all newly authored documents against DA-1–DA-12, MD-1–MD-4 and clarification policy. No independent reviewer or live worker is claimed. Skill-creator guidance used for S4 authoring; relevant local role briefs used for implementation, review, testing and validation.
+- Adoption check: Temporary empty target populated with the exact common-setup copy list. Python standard-library traversal resolved 115 local Markdown links across 46 shipped Markdown files; no `memory/tasks` copied. Exit 0. Temporary fixture removed automatically. This tests dependency closure, not model-driven merge behavior.
+- Repository check: Markdown link traversal found 126 resolvable local links, exit 0. Metadata inspection found 20 unique skill names matching directories, all descriptions matching the catalog, all skill contracts present and no unfinished placeholders, exit 0. Installed skill-creator validator passed all 20 skills (S4 evidence).
+- Whitespace: Standard-library inspection covered every Markdown file including untracked additions, exit 0; `git diff --check` exit 0. No runtime tooling was added.
+
+Static scenario walkthroughs used `docs/setup/validation.md` fixtures and traced instructions; observations below are documentation behavior, not live execution:
+
+| Scenarios | Actual inspected observation | Result |
+| --- | --- | --- |
+| SET-1, both modes | Common setup Discover steps 1–4 require target, selected mode, sourced facts and consequential questions; templates preserve unknowns. Mode guides supply the requested entry prompts. No product implementation authorized by setup. | PASS |
+| SET-2, both modes | Reuse the defaults names the complete copy set and explicitly preserves host README, policies and target history. Context command table requires source and actual result; mode is stored once in AGENTS. | PASS |
+| SET-3, both modes | Common setup final paragraph reuses decisions, compares drift and preserves consumed cycles. Workflow Gates and recovery requires current-state reconciliation before continuation. | PASS |
+| SET-4, SET-6 | Target ambiguity blocks writes; in-place adoption retains historical harness tasks and starts a separate product task. | PASS |
+| SET-5 | Team guide gates delegation on authorization/runtime support. Single-agent guide forbids spawning even for review or model selection; workflow repeats the restriction. | PASS |
+| SK-1, SK-2 | Catalog explicitly allows frontend-only inspection for spacing and frontend/backend-api/database/testing composition for persisted forms. Descriptions distinguish each boundary; no whole-library load required. | PASS |
+| SK-3 | Debugging requires an unexplained failure and supports skipping already-evidenced causes. Routing orders diagnosis before domain repair only where needed. | PASS |
+| SK-4, SK-5 | CI and deployment descriptions distinguish configuration from release; scaffolding excludes harness setup and existing-app features. | PASS |
+| SK-6, SK-7 | Missing tools are gaps; release preparation is distinct from execution. Team mappings and catalog preserve read-only roles and make companions conditional. | PASS |
+| LOOP-1, LOOP-2 | Team loop completes early on passing gates, records failed findings, assigns next shared cycle and refreshes affected checks after repair. | PASS |
+| LOOP-3, LOOP-4 | Workflow/team guide require recovery on failed cycle 3 or earlier external blockers; missing required evidence never passes. | PASS |
+| LOOP-5 | Workflow, role handoffs, task template and memory guide all preserve the shared counter across workers, models, skills and resume; no nested/reset budget. | PASS |
+
+Criterion validation:
+
+- DA-1/DA-5/DA-7: Setup routes, templates, copy procedure and SET scenarios cover both modes, repeated/resumed setup and preservation. Live setup behavior is NOT_RUN.
+- DA-2/DA-8/DA-9/DA-11: Twenty substantive skill contracts, nine-role activation mapping, central project context, explicit loading and SK scenarios cover lifecycle selection/composition. Metadata validates; routing accuracy and token savings are unmeasured.
+- DA-3/DA-4/DA-10: Team handoffs, integration ownership, authorization gates and initial-inclusive three-cycle loop match the shared workflow. Single-agent self-review is explicit. LOOP scenarios inspected.
+- DA-6: Copied dependency closure and repository links pass; shipped changes contain Markdown only and no native-discovery assumption.
+- DA-12: Source mapping pins all four upstream repositories and license files. Only original procedures are shipped; no external scripts or mandatory plugin installations. Source review informed selection, not a claim that all upstream skills were audited.
+
+No blocking documentation finding remains. Required static gates passed on this source; optional live agent evaluations remain NOT_RUN because this turn used one session without delegated execution. These results do not establish runtime enforcement of Markdown policies.
+
+### S5 / cycle 1 / 2026-12-21 — Completion
+
+- Completed S1–S5: Permanent contract, common setup, default team, single-agent library, routing and validation documentation.
+- Final validation: All DA-1–DA-12 documentation gates satisfied by the final review/scenario evidence above. `git diff --check` passed after evidence bookkeeping (exit 0). Later edits only updated this task's status/evidence and removed an extra blank line in RULES; no skill or setup behavior changed after the recorded checks.
+- Model: same active-session fallback, settings unconfirmed. Review remained sequential self-review.
+- Handoff: No required documentation blocker. Two repair cycles remain per stage if new findings arise. Live setup/delegation/selection behavior remains NOT_RUN and no measured token savings are claimed. Changes are left in the working tree; no commit, push, installation or deployment performed.
+
+### S6 plan — approach comparison — 2026-12-21
+
+- Authorization: User requests a comparison table with strengths and trade-offs in `docs/setup/README.md`.
+- Scope/readiness: READY for a documentation-only explanation of existing modes; no behavior change or open consequential decision. Preserve all existing working-tree changes from S1–S5.
+- Plan: S6 depends on S5 completion; allowed paths are the setup README and this record. Criteria DA-1/DA-4/DA-9: describe both modes accurately without promising measured efficiency. Required checks: inspect table against mode guides/spec and verify local links/whitespace.
+- Model: active-session fallback, settings unconfirmed; general-worker activity, no delegation.
+
+### S6 / cycle 1 / 2026-12-21 — Completion
+
+- Change: Added comparison table to `docs/setup/README.md`: working model, strengths, trade-offs, time/token considerations, prerequisites, suitable work, customization and guide links.
+- Review: Compared table with the approach contract and mode guides; shared gates, three-cycle limit, authorized team delegation and single-agent self-review remain accurate. Efficiency is explicitly unmeasured.
+- Evidence: Local-link/whitespace inspection of the setup README passed (exit 0); `git diff --check` passed (exit 0). No runtime behavior changed.
+- Handoff: Complete; no open finding. Existing working-tree changes preserved; no commit created.
+
+### S7 plan — commit grouping — 2026-12-21
+
+- Authorization: User requests exactly three commits: single-agent approach, Agent Team update and guides.
+- Scope: Commit the existing reviewed changes without changing behavior. Preserve the preceding committed history. No push requested.
+- Ordered groups: (1) approach contract, reusable skills and single-agent mode guide; (2) team guide, role briefs, rules/workflow and shared task-memory fields; (3) entry routing, adoption/comparison/validation guides, setup templates and this task record.
+- Dependencies: Groups follow the order above; cross-document references are complete in the combined series. Validate the final series rather than claiming each intermediate commit is a standalone distribution.
+- Checks: Inspect staged path lists and whitespace before each commit; inspect final history and working-tree cleanliness. Active-session fallback; no delegation.
+
+### S7 / cycle 1 / 2026-12-21 — Commit preparation validated
+
+- Actual branch: `docs/add-new-development-approach` (current branch supplied by the workspace; earlier main references are historical).
+- Created `131de79` for single-agent support/skills and `633fe2d` for team coordination/workflow. Staged path inspection and whitespace checks passed for both (exit 0).
+- Final group contains only entry/setup/comparison/validation documentation, setup templates and this record. No implementation behavior changed during grouping; S5/S6 evidence remains applicable.
+- Handoff: Commit the final guide group, then verify exactly three new commits and a clean working tree. No push authorized or performed.

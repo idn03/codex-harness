@@ -1,12 +1,27 @@
 # Markdown harness for Codex CLI
 
-Use this harness to develop from prompts while keeping requirements, verification and project history in the repository. A single Codex CLI session can follow all nine role briefs. The harness requires only Markdown files.
+Use this Markdown harness to develop software with reusable roles, skills, requirements and verification records. Choose an Agent Team or one agent using multiple skills. Both share the same workflow and a maximum of three cycles per stage, including the initial implementation.
 
-## Adopt it in a project
+## Configure it for a project
 
-1. Copy [AGENTS.md](AGENTS.md), [RULES.md](RULES.md), `agents/`, [the workflow](specs/workflow.md), [the clarification policy](specs/clarification-policy.md), [the memory guide](memory/README.md) and the Markdown files in `templates/` into the target repository. Merge existing instructions and preserve the project's README. Start project task history empty; do not copy this repository's task records.
-2. Record the project's stack, build/test commands, branch policy and delivery constraints in its instructions. Put feature requirements under `specs/`.
-3. Start a session in the project root and describe the outcome or relevant specification. Codex follows the Markdown policies and role briefs; setup requires no harness scripts or packages.
+After cloning, ask:
+
+> Configure and customize this harness to support the development of the [project name] software project using an Agent Team approach.
+
+Or:
+
+> Configure and customize this harness to support the development of the [project name] software project using a single-agent approach with multiple skills covering the complete software development lifecycle, from frontend to DevOps.
+
+Follow the [setup guide](docs/setup/README.md) for the full copy/merge procedure. It preserves host instructions, records project context once and reuses the defaults. A project name alone does not supply stack or product decisions; setup asks only consequential missing questions. Repeated setup preserves decisions and history.
+
+| Approach | Defaults |
+| --- | --- |
+| [Agent Team](docs/setup/agent-team.md) | Nine role briefs, activated as needed; bounded handoffs, integration and one shared cycle counter. Execution requires authorized delegation support. |
+| [Single agent](docs/setup/single-agent.md) | One agent selects and combines relevant procedures from 20 skills, then implements, self-reviews and verifies sequentially without delegation. |
+
+The [skill catalog](skills/README.md) covers requirements, architecture, application scaffolding, frontend/backend, data, testing, security and operations. Team members use the same skills. Only relevant skill bodies are loaded; stack differences belong in project context. The library is portable source, not a promise of native client discovery. No harness scripts, packages or plugin installation are required.
+
+If adopting manually, copy/merge the Markdown paths listed in [common setup](docs/setup/README.md), preserve the target README and start new project history without copying harness task records. Existing sequential-role adoption remains valid until a mode is selected. See [validation scenarios](docs/setup/validation.md) and [upstream references](skills/references.md) for verification and provenance.
 
 ## Understanding and evidence
 
@@ -32,7 +47,7 @@ For a later session, name the task record. This works even when starting a fresh
 
 ## Automatic model selection
 
-Start the coordinator on Astra for analysis and planning. If your CLI offers these model IDs and effort levels, you can launch it from the project root and authorize model-selectable workers in the same prompt.
+For Agent Team execution, start the coordinator on Astra for analysis and planning. Single-agent mode uses the active session or a supported in-session switch and never spawns a worker for model selection. If your CLI offers these model IDs and effort levels, you can launch it from the project root and authorize model-selectable workers in the same prompt.
 
 ```sh
 codex -m gpt-6.2-astra -c 'model_reasoning_effort="high"' \

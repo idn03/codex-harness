@@ -6,6 +6,8 @@ Keep memory in the consuming repository. Copy this guide when adopting the harne
 
 The coordinator creates `memory/tasks/<task-id>.md` when planning begins, using the [task template](../templates/task.md) or equivalent fields. Choose one stable, descriptive task ID and reuse it across CLI sessions. Begin with the goal, authorizing request, specification path and criteria, branch or workspace, starting revision when available, initial working-tree changes, and ordered stage plan. If Git information is unavailable, record the reason rather than invent a revision.
 
+Record the selected mode by reference to `AGENTS.md`, relevant project context, selected skills and execution dependencies. Track one cycle counter per stage, including initial implementation; all workers share it. Preserve consumed cycles on resume and do not reset them when roles, skills or models change.
+
 Before code edits, record the understanding and readiness fields required by the [clarification policy](../specs/clarification-policy.md). Embed or link a [decision record](../templates/decision.md) for consequential questions. Keep the human answer, its source and superseded decisions so future sessions can reuse or reassess them. Do not store raw conversations or sensitive data; a concise decision and a session/message pointer are enough.
 
 Append an entry after each repair cycle, specification amendment, completion or halt. Give entries unique Markdown headings so later lessons can link directly to them. Record the following details.

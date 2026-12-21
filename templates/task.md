@@ -7,6 +7,15 @@
 - Initial working-tree changes: <tracked, staged and untracked changes to preserve>
 - Model selection: <activity; requested and actual settings; fallback reason if any>
 
+## Mode and skill selection
+
+- Development mode and context: <reference authoritative AGENTS.md entry and project context>
+- Selected skills: <names, purpose per criterion, execution dependencies; load only relevant bodies>
+- Stage counter: <stage ID, current cycle 1–3, consumed cycles, remaining budget>
+- Ownership / handoff: <sole agent or coordinator; assigned role, paths, revision and evidence>
+
+One counter belongs to each stage, including initial implementation. Delegated workers and skills share it; resuming does not reset it. Record increments and failures in checkpoints. Single-agent mode never delegates.
+
 ## Understanding before code edits
 
 - Outcome: <observable result>

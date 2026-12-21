@@ -9,3 +9,5 @@ Select a role for each activity and supply only its stage contract and relevant 
 Apply the workflow's model selection table when planning and again at each handoff. Pass the selected model and effort explicitly when launching a model-selectable worker, along with the criterion, relevant paths and expected evidence. Run trivial commands directly when the current activity already covers them. Record the selection once per group of related activities and record subsequent changes.
 
 Record a completion checkpoint after validation passes. For a blocked stage, record a recovery checkpoint, the remaining criteria and the next action. Report the task path, completed stages and any blocker to the user.
+
+For configured Agent Team work, follow the [team guide](../docs/setup/agent-team.md). Own the shared cycle counter and integration record. Include the current cycle, remaining budget and selected skills in every handoff. Only the coordinator increments the counter after a failed validation and assigns the next repair cycle. Stop after cycle 3 fails or a prerequisite blocks progress. In single-agent mode, perform coordination yourself without spawning workers.
